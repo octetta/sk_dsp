@@ -49,6 +49,10 @@ int main(void) {
 make test
 ```
 
+## Full Reference
+
+See [REFERENCE.md](REFERENCE.md) for the complete architecture diagram and API reference.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
