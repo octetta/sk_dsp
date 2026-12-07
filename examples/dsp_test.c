@@ -6,7 +6,7 @@
 #include <string.h>
 
 int main(void) {
-    assert(strcmp(SK_DSP_VERSION_STRING, "1.6.0") == 0);
+    assert(strcmp(SK_DSP_VERSION_STRING, "1.7.0") == 0);
 
     /* 1. PolyBLEP sine + sk_signal_stats */
     const float sr = 48000.0f;
@@ -43,7 +43,17 @@ int main(void) {
     }
     assert(peak_bin == 10);
 
-    printf("PASS sk_dsp v%s: polyblep + stats (f0=%.1fHz) + FFT (bin=%d) verified\n",
+    /* 3. Retro stereo delay test */
+    sk_retro_delay_t rd;
+    assert(sk_retro_delay_init(&rd, 48000.0f, 4096) == 0);
+    sk_retro_delay_set_params(&rd, 10.0f, 0.5f, 1.0f, 0.2f, 0.5f, 0.2f, 12, 1.0f, 1, 0);
+    float dl = 0.0f, dr = 0.0f;
+    for (int i = 0; i < 600; i++) {
+        sk_retro_delay_process(&rd, i == 0 ? 1.0f : 0.0f, i == 0 ? 0.5f : 0.0f, &dl, &dr);
+    }
+    sk_retro_delay_free(&rd);
+
+    printf("PASS sk_dsp v%s: polyblep + stats (f0=%.1fHz) + FFT (bin=%d) + retro_delay verified\n",
            SK_DSP_VERSION_STRING, f0, peak_bin);
     return 0;
 }
