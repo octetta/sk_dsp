@@ -1,4 +1,9 @@
 dsp_test
 dsp_math_tests
+drum_example
+pluck_example
+polyblep_example
+wind_brass_example
 *.o
 *.out
+*.wav
